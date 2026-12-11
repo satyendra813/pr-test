@@ -12,7 +12,7 @@ import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BACKEND_DIR = os.path.join(ROOT, "backend")
-FRONTEND_DIR = os.path.join(ROOT, "frontend")
+FRONTEND_DIR = os.path.join(ROOT, "frontend") 
 
 
 def start_backend():
