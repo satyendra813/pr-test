@@ -1,0 +1,33 @@
+Use snake_case for all function names, variable names, Python module files, and database column names. Use PascalCase for class names, dataclasses, Pydantic models, and exception classes. Constants must be written in UPPER_SNAKE_CASE. Boolean variables should begin with prefixes such as is_, has_, can_, or should_. Avoid single-letter variable names except for simple loop counters or mathematical formulas. Use clear, descriptive, and meaningful names that accurately reflect their purpose.
+
+Follow PEP 8 formatting conventions. Use four spaces for indentation and limit lines to 100 characters. Imports must always be placed at the very top of Python files and organized into three groups separated by a blank line: standard library imports, third-party library imports, and local application imports. Never use wildcard imports (from module import *). Use one import per line.
+
+Write small, focused functions that perform a single responsibility. Prefer early returns instead of deeply nested conditionals. Avoid duplicate code by extracting reusable logic into helper functions. Replace magic numbers and hardcoded values with named constants. Use type hints for all function parameters and return values. Provide clear docstrings for all public classes, methods, and functions describing their purpose, parameters, return values, and possible exceptions.
+
+Follow SOLID principles and favor composition over inheritance. Use dependency injection instead of instantiating dependencies inside business logic. Keep classes focused on a single responsibility and avoid overly large "god classes." Design code for readability, maintainability, and testability.
+
+Never hardcode API keys, credentials, passwords, authentication tokens, secret keys, or certificates. Load all sensitive configuration values from environment variables or a secure secrets manager. Separate configuration for development, testing, staging, and production environments.
+
+Always validate and sanitize user input on the backend. Never rely solely on frontend validation. Use strict schema validation frameworks such as Pydantic, Joi, or Zod. Reject unknown or unauthorized fields, validate data types and constraints, and sanitize any user-controlled input before processing.
+
+Always use parameterized SQL queries or ORM binding parameters. Never build SQL statements using string concatenation, interpolation, or formatting. Prevent SQL injection by using prepared statements exclusively. Avoid executing SQL queries inside loops. Prevent N+1 query problems by using eager loading, joined loading, select_related, or prefetch_related where appropriate. Use transactions for operations involving multiple database modifications. Add indexes for frequently filtered or joined columns and paginate large query results.
+
+Handle all expected exceptions explicitly. Never use bare except or generic catch-all exception handlers unless re-raising after logging. Log unexpected failures using logging.exception() to preserve complete stack traces. Never expose internal exception details or stack traces to API clients. Return consistent, structured, and user-friendly error responses.
+
+Use Python's logging module for application logging. Log at appropriate levels (DEBUG, INFO, WARNING, ERROR, EXCEPTION). Never log passwords, tokens, API keys, personally identifiable information, or other sensitive data. Include request IDs or correlation IDs in logs whenever available.
+
+Follow RESTful API conventions. Use GET for retrieval, POST for creation, PUT for full updates, PATCH for partial updates, and DELETE for resource deletion. Return appropriate HTTP status codes such as 200, 201, 204, 400, 401, 403, 404, 409, 422, and 500. Version APIs consistently (for example, /api/v1/...). Return consistent JSON response structures across all endpoints.
+
+Ensure React components are functional components using Hooks. Never mutate React state directly. Memoize expensive computations with useMemo and callback functions with useCallback when they improve rendering performance. Extract reusable logic into custom Hooks. Keep components small, reusable, and focused on a single responsibility.
+
+Write comprehensive unit tests for all business logic, utilities, services, validators, and critical application behavior. Follow the Arrange-Act-Assert testing pattern. Use dependency injection and mock external services such as databases, file systems, APIs, and message queues to isolate units under test. Include positive, negative, edge-case, and error-path test scenarios.
+
+Optimize performance by avoiding unnecessary object creation, blocking operations, redundant computations, and excessive memory allocations. Use caching, batching, pagination, lazy loading, and asynchronous processing where appropriate. Measure performance before optimizing and avoid premature optimization.
+
+Avoid shared mutable state in concurrent code. Use thread-safe collections, locks, synchronization primitives, or message queues when required. Ensure asynchronous code correctly handles cancellation, timeouts, and resource cleanup.
+
+Keep dependencies minimal and up to date. Pin dependency versions, remove unused packages, and regularly scan for security vulnerabilities. Never commit generated files, secrets, credentials, or environment-specific configuration to version control.
+
+Write meaningful commit messages and keep commits focused on a single logical change. Require peer code reviews before merging. Before approving code, verify naming conventions, readability, maintainability, security, error handling, logging, input validation, performance, documentation, and test coverage.
+
+Above all, prioritize readability over cleverness. Write code for humans first and machines second. Keep functions and classes small, minimize side effects, favor immutability where practical, design for maintainability and scalability, and always leave the codebase cleaner than you found it.
