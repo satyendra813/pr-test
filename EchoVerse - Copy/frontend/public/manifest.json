@@ -1,0 +1,16 @@
+{
+	"name": "EchoVerse",
+	"short_name": "EchoVerse",
+	"description": "Where Every Story Leaves an Echo",
+	"start_url": "/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#6a11cb",
+	"icons": [
+		{
+			"src": "/favicon.svg",
+			"sizes": "32x32",
+			"type": "image/svg+xml"
+		}
+	]
+}
